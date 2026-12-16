@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo · Su bar de cócteles</title>
+<meta name="description" content="Demo de sitio web para bar de cócteles: carta, noches y reservas.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23090b0f'/><path d='M7 9h18l-9 10z' fill='%23d4ff3a'/><path d='M16 19v7M11 26h10' stroke='%23d4ff3a' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+:root{
+  --sc-canvas:#090b0f;--sc-surface:#12151b;--sc-ink:#eceae4;--sc-ink-soft:#a9aca8;
+  --sc-accent:#d4ff3a;--sc-accent-ink:#0b1004;
+  --sc-font-display:"Unbounded","Manrope",system-ui,sans-serif;
+  --sc-font-text:"Manrope",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html{background:#090b0f}
+body{font-family:var(--sc-font-text);color:var(--sc-ink);background:#090b0f}
+::selection{background:#d4ff3a;color:#0b1004}
+a{color:inherit}
+:focus-visible{outline:2px solid #d4ff3a;outline-offset:3px}
+h1,h2,h3{font-family:var(--sc-font-display);font-weight:800;margin:0}
+
+.bar{position:fixed;z-index:60;top:0;left:0;right:0;display:flex;justify-content:flex-end;align-items:center;padding:1rem var(--sc-gutter);pointer-events:none}
+.bar>*{pointer-events:auto}
+.mark{position:fixed;z-index:61;top:1.05rem;left:var(--sc-gutter);font-family:var(--sc-font-display);font-weight:800;font-size:1rem;text-decoration:none;color:#fff;mix-blend-mode:difference;letter-spacing:-.02em}
+.cta{display:inline-flex;align-items:center;gap:.6rem;background:#d4ff3a;color:#0b1004;font-weight:700;font-size:.92rem;padding:.8rem 1.25rem;border-radius:4px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .25s var(--ease),background .25s}
+.cta:active{transform:scale(.97)}
+@media(hover:hover){.cta:hover{background:#e6ff7d}}
+.cta svg{width:1rem;height:1rem}
+.demo{position:fixed;z-index:70;left:50%;bottom:.8rem;transform:translateX(-50%);background:rgba(9,11,15,.9);color:#eceae4;font-size:.72rem;padding:.45rem .9rem;border-radius:999px;border:1px solid rgba(236,234,228,.25);white-space:nowrap}
+
+/* 1 hero */
+.hero [data-sc-stage]{background:#090b0f;overflow:hidden}
+.hero .bg{position:absolute;inset:-5% -2%;will-change:transform}
+.hero .bg img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(calc(1.05 + var(--sc-p,0)*.14))}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(to top,#090b0f 2%,rgba(9,11,15,.55) 38%,rgba(9,11,15,.25) 100%)}
+.hero h1{font-size:clamp(2.4rem,8.6vw,8.2rem);line-height:.95;letter-spacing:-.05em;max-width:12ch}
+.hero h1 em{font-style:normal;color:#d4ff3a}
+.hero p.sub{margin:1.2rem 0 0;max-width:30rem;font-size:1.1rem;color:#d3d3cd;line-height:1.5}
+.hero .hrs{position:absolute;right:var(--sc-gutter);bottom:clamp(3rem,12vh,9rem);text-align:right;font-size:.95rem;color:#d3d3cd}
+.hero .hrs b{display:block;font-family:var(--sc-font-display);font-size:1.2rem;color:#d4ff3a;margin-bottom:.2rem}
+@media(max-width:860px){.hero .hrs{display:none}}
+
+/* 2 ritual */
+.ritual{background:#090b0f;padding-block:clamp(5rem,11vw,10rem)}
+.ritual .g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.ritual h2{font-size:clamp(2rem,5vw,4.4rem);line-height:1;letter-spacing:-.05em}
+.ritual h2 span{color:#d4ff3a}
+.ritual p{margin:1.6rem 0 0;color:#b8bbb6;font-size:1.1rem;line-height:1.6;max-width:30rem}
+.ritual figure{margin:0;position:relative}
+.ritual figure img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:4px}
+.ritual figure img+img{position:absolute;width:46%;aspect-ratio:1;right:-6%;bottom:-8%;border:6px solid #090b0f}
+@media(max-width:860px){.ritual .g{grid-template-columns:1fr}.ritual figure img+img{right:4%}}
+
+/* 3 carta: la copa se llena */
+.carta [data-sc-stage]{background:#0b0e13;overflow:hidden}
+.carta .ph{position:absolute;right:var(--sc-gutter);top:50%;margin-top:calc(min(78vh,46rem)/-2);height:min(78vh,46rem);aspect-ratio:4/5}
+.carta .ph img{width:100%;height:100%;object-fit:cover;display:block;border-radius:4px}
+.carta .ph.ls{aspect-ratio:4/5}
+.carta .info{position:absolute;left:var(--sc-gutter);top:50%;transform:translateY(-50%);max-width:min(40rem,50vw)}
+.carta .info h3{font-size:clamp(2.2rem,5.4vw,5rem);line-height:.98;letter-spacing:-.05em}
+.carta .info .ing{margin:1.2rem 0 0;color:#b9bcb7;font-size:1.1rem;line-height:1.55;max-width:26rem}
+.carta .info .pr{margin-top:1.2rem;font-family:var(--sc-font-display);font-weight:600;font-size:1.5rem;color:#d4ff3a}
+.carta .idx{position:absolute;left:var(--sc-gutter);bottom:clamp(3.2rem,9vh,6rem);display:flex;gap:1.4rem;align-items:flex-end;z-index:3}
+.carta .idx ol{list-style:none;margin:0;padding:0;display:flex;gap:.9rem;flex-wrap:wrap;font-size:.8rem;color:#7d817c}
+.carta .idx li{padding-bottom:.35rem;border-bottom:2px solid transparent;transition:color .3s,border-color .3s}
+.carta .idx li.on{color:#eceae4;border-color:#d4ff3a}
+.glass{width:44px;height:62px;flex:none}
+.glass .lq{transform-origin:50% 100%;transform:scaleY(var(--sc-p,0))}
+.carta .ttl{position:absolute;left:var(--sc-gutter);top:5.2rem;font-size:.85rem;color:#8b8f8a;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:860px){
+ .carta .ph{right:var(--sc-gutter);left:var(--sc-gutter);top:5rem;margin-top:0;height:44svh;aspect-ratio:auto}
+ .carta .info{top:auto;bottom:6.8rem;transform:none;max-width:none;right:var(--sc-gutter)}
+ .carta .info h3{font-size:clamp(1.9rem,9vw,2.8rem)}
+ .carta .info .ing{font-size:.98rem;margin-top:.7rem}
+ .carta .info .pr{margin-top:.6rem;font-size:1.2rem}
+ .carta .ttl{display:none}
+ .carta .idx{bottom:3.3rem}
+}
+
+/* 4 la barra: papel */
+.barra{background:#ebe6d9;color:#14161a;--sc-ink:#14161a;--sc-ink-soft:#4d5048;padding-block:clamp(4.5rem,10vw,9rem)}
+.barra h2{font-size:clamp(2.6rem,9vw,8rem);letter-spacing:-.06em;line-height:.9;color:#14161a}
+.barra .cols{margin-top:clamp(2rem,5vw,4rem);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,4rem)}
+.barra h3{font-size:1.05rem;letter-spacing:-.02em;padding-bottom:.8rem;border-bottom:2px solid #14161a;margin-bottom:.3rem}
+.barra ul{list-style:none;margin:0 0 2rem;padding:0}
+.barra li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid #14161a26;font-size:1.02rem}
+.barra li b{font-weight:600}
+.barra li span{font-weight:700;font-variant-numeric:tabular-nums}
+.barra li i{display:block;font-style:normal;font-weight:400;color:#4d5048;font-size:.9rem;margin-top:.15rem}
+.barra .note{margin-top:1rem;color:#4d5048;font-size:.9rem}
+.band{height:clamp(14rem,42vh,26rem);overflow:hidden;position:relative;background:#090b0f}
+.band img{position:absolute;left:0;width:100%;height:150%;top:-25%;object-fit:cover}
+@media(max-width:860px){.barra .cols{grid-template-columns:1fr}}
+
+/* 5 noches */
+.noches [data-sc-stage]{background:#090b0f;display:flex;align-items:center;overflow:hidden}
+.rail{display:flex;gap:clamp(1rem,2.4vw,2rem);align-items:stretch;padding:0 var(--sc-gutter);will-change:transform}
+.rail .lead{flex:0 0 min(80vw,30rem);align-self:center}
+.rail .lead h2{font-size:clamp(2.2rem,5.6vw,5rem);line-height:.95;letter-spacing:-.05em}
+.rail .lead h2 span{color:#d4ff3a}
+.rail .lead p{margin:1rem 0 0;color:#a9aca8;line-height:1.55;max-width:22rem}
+.night{flex:0 0 clamp(16rem,30vw,26rem);position:relative;height:clamp(24rem,68vh,38rem);border-radius:6px;overflow:hidden;background:#12151b}
+.night img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.night::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,11,15,.94),rgba(9,11,15,0) 62%)}
+.night div{position:absolute;z-index:2;left:1.2rem;right:1.2rem;bottom:1.2rem}
+.night small{color:#d4ff3a;font-weight:700;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+.night h3{font-size:clamp(1.3rem,2.2vw,1.8rem);letter-spacing:-.04em;margin:.3rem 0 .4rem}
+.night p{margin:0;color:#c9ccc7;font-size:.95rem;line-height:1.45}
+.rail .endn{flex:0 0 min(70vw,22rem);align-self:center;font-family:var(--sc-font-display);font-weight:800;font-size:clamp(1.4rem,2.6vw,2.2rem);letter-spacing:-.04em;line-height:1.1}
+
+/* 6 reserva */
+.reserva [data-sc-stage]{background:#090b0f;overflow:hidden}
+.reserva .bgd{position:absolute;inset:0}
+.reserva .bgd img{width:100%;height:100%;object-fit:cover;opacity:.5;display:block}
+.reserva .bgd::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle 24rem at calc(var(--sc-mx,.3)*100%) calc(var(--sc-my,.5)*100%),rgba(9,11,15,0),rgba(9,11,15,.88))}
+.close{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding:0 var(--sc-gutter)}
+.close h2{font-size:clamp(2.4rem,7vw,6.6rem);line-height:.95;letter-spacing:-.06em}
+.close h2 span{color:#d4ff3a}
+.form{display:grid;gap:.9rem;background:rgba(18,21,27,.9);padding:clamp(1.2rem,2.4vw,2rem);border:1px solid rgba(236,234,228,.16);border-radius:8px}
+.form label{display:grid;gap:.35rem;font-size:.85rem;color:#a9aca8}
+.form input,.form select{font:inherit;font-size:1rem;color:#eceae4;background:#090b0f;border:1px solid rgba(236,234,228,.25);border-radius:4px;padding:.75rem .85rem;min-height:2.75rem;color-scheme:dark}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.form .cta{justify-content:center;margin-top:.3rem}
+.form small{color:#8b8f8a;font-size:.8rem}
+.foot{position:absolute;z-index:3;left:var(--sc-gutter);right:var(--sc-gutter);bottom:3.2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#a0a39e;font-size:.88rem}
+@media(max-width:860px){
+ .close{grid-template-columns:1fr;align-content:center;gap:1.2rem;padding-top:4.5rem}
+ .close h2{font-size:clamp(2.2rem,11vw,3.4rem)}
+ .form{padding:1rem;gap:.65rem}.form input,.form select{padding:.6rem .75rem;min-height:2.5rem}
+ .foot{bottom:3.1rem;font-size:.78rem}
+ .hero h1{font-size:clamp(2.3rem,11.5vw,3.6rem)}
+}
+</style>
+</head>
+<body>
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<a class="mark" href="#top">Su bar</a>
+<header class="bar">
+    <a class="cta" href="#reservar">Reservar mesa</a>
+</header>
+<div class="demo">Demo · diseño de ejemplo para su negocio</div>
+
+<main id="top">
+
+<!-- 1 · ABRE DE NOCHE -->
+<section class="hero" data-sc-act="pin" data-sc-span="2.2">
+  <div data-sc-stage>
+    <div class="bg" data-sc-parallax="-1.4"><img src="img/bar4.jpg" alt="Barra con cientos de copas colgadas y una pared de botellas" width="1500" height="1000"></div>
+    <div class="shade"></div>
+    <div class="sc-copy sc-copy--lead" data-sc-cue="0 0.66 0">
+      <h1>Abre cuando se hace <em>de noche.</em></h1>
+      <p class="sub">Cócteles de autor, clásicos bien hechos y una barra donde siempre hay alguien con quien hablar.</p>
+    </div>
+    <div class="hrs" data-sc-cue="0 0.66 0"><b>Su horario</b>Cada noche, de la cena al cierre</div>
+    <div class="sc-copy sc-copy--lead" data-sc-cue="0.62">
+      <h1 style="font-size:clamp(2.2rem,6.6vw,6rem)">Una copa. <em>Despacio.</em></h1>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · EL RITUAL -->
+<section class="ritual" data-sc-act="flow">
+  <div class="sc-wrap">
+    <div class="g">
+      <div data-sc-in data-sc-stagger="90">
+        <h2>Agitado, removido, <span>servido sin prisa.</span></h2>
+        <p>Cada cóctel se prepara delante de usted. Hielo claro, medidas exactas y un último gesto con la piel de cítrico. Si no sabe qué pedir, cuéntele al barman qué le apetece.</p>
+      </div>
+      <figure data-sc-reveal="up" data-sc-reveal-at="0.08 0.42">
+        <img src="img/pour3.jpg" alt="Barman preparando un cóctel con la coctelera" loading="lazy">
+        <img src="img/pour1.jpg" alt="Barman sirviendo un cóctel" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · LA CARTA DE CÓCTELES (pico) -->
+<section class="carta" id="carta" data-sc-act="pin" data-sc-span="6.2">
+  <div data-sc-stage>
+    <div class="ttl">La carta de autor</div>
+
+    <figure class="ph" data-sc-cue="0 0.2 0"><img src="img/cock3.jpg" alt="Espresso martini sobre pizarra" style="object-position:45% 50%"></figure>
+    <figure class="ph" data-sc-cue="0.16 0.4"><img src="img/cock4.jpg" alt="Cóctel ámbar con guarnición de hierbas en vaso bajo"></figure>
+    <figure class="ph" data-sc-cue="0.36 0.6"><img src="img/cock2.jpg" alt="Copa coupé con una vela detrás"></figure>
+    <figure class="ph" data-sc-cue="0.56 0.8"><img src="img/cock1.jpg" alt="Cóctel oscuro con espuma y cerezas"></figure>
+    <figure class="ph" data-sc-cue="0.76 1 0.12 0"><img src="img/cock5.jpg" alt="Martini en copa alta con luces azules al fondo"></figure>
+
+    <div class="info" data-sc-cue="0 0.2 0"><h3>Espresso Martini</h3><p class="ing">Vodka, licor de café, espresso recién hecho. Espuma espesa y tres granos encima.</p><div class="pr">12 €</div></div>
+    <div class="info" data-sc-cue="0.16 0.4"><h3>Negroni de la casa</h3><p class="ing">Ginebra, vermut rojo y bitter, con hielo grande y piel de naranja flameada.</p><div class="pr">11 €</div></div>
+    <div class="info" data-sc-cue="0.36 0.6"><h3>Coupé de humo</h3><p class="ing">Whisky ahumado, miel, limón y un toque de especias. Servido sin hielo.</p><div class="pr">13 €</div></div>
+    <div class="info" data-sc-cue="0.56 0.8"><h3>Cereza negra</h3><p class="ing">Bourbon, cereza, amaro y cacao. Oscuro, redondo y largo.</p><div class="pr">13 €</div></div>
+    <div class="info" data-sc-cue="0.76 1 0.12 0"><h3>Martini seco</h3><p class="ing">Ginebra o vodka, vermut seco, aceituna o twist. El de siempre, muy frío.</p><div class="pr">12 €</div></div>
+
+    <div class="idx" aria-hidden="true">
+      <svg class="glass" viewBox="0 0 44 62" fill="none">
+        <defs><clipPath id="bowl"><path d="M4 6h36L22 32z"/></clipPath></defs>
+        <rect class="lq" x="0" y="6" width="44" height="26" fill="#d4ff3a" clip-path="url(#bowl)"/>
+        <path d="M4 6h36L22 32z" stroke="#eceae4" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M22 32v24M12 57h20" stroke="#eceae4" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <ol id="idx"><li>Espresso</li><li>Negroni</li><li>Coupé</li><li>Cereza</li><li>Martini</li></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · LA BARRA (papel) -->
+<section class="barra" data-sc-act="flow">
+  <div class="sc-wrap">
+    <h2 data-sc-in>Y todo lo demás.</h2>
+    <div class="cols" data-sc-in data-sc-stagger="100">
+      <div>
+        <h3>Clásicos</h3>
+        <ul>
+          <li><b>Old Fashioned</b><span>11 €</span></li>
+          <li><b>Margarita</b><span>10 €</span></li>
+          <li><b>Mojito</b><span>10 €</span></li>
+          <li><b>Gin tonic de la casa</b><span>11 €</span></li>
+          <li><b>Aperol Spritz</b><span>9 €</span></li>
+        </ul>
+        <h3>Sin alcohol</h3>
+        <ul>
+          <li><b>Mojito sin</b><span>7 €</span></li>
+          <li><b>Tónica con pepino y lima</b><span>6 €</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ginebras</h3>
+        <ul>
+          <li><b>Selección de 20 ginebras</b><span>desde 9 €</span></li>
+          <li><b>Tónica premium</b><span>+1 €</span></li>
+        </ul>
+        <h3>Rones y whiskies</h3>
+        <ul>
+          <li><b>Rones añejos</b><span>desde 9 €</span></li>
+          <li><b>Whiskies escoceses</b><span>desde 10 €</span></li>
+          <li><b>Bourbon y rye</b><span>desde 9 €</span></li>
+        </ul>
+        <h3>Vinos</h3>
+        <ul>
+          <li><b>Copa de tinto</b><span>5 €</span></li>
+          <li><b>Copa de blanco</b><span>5 €</span></li>
+          <li><b>Vermut de grifo</b><span>4 €</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Para picar</h3>
+        <ul>
+          <li><b>Aceitunas aliñadas</b><span>4 €</span></li>
+          <li><b>Frutos secos tostados</b><span>4 €</span></li>
+          <li><b>Tabla de quesos</b><span>14 €</span></li>
+          <li><b>Jamón ibérico</b><span>18 €</span></li>
+          <li><b>Bocadillo de la casa</b><span>8 €</span></li>
+        </ul>
+        <p class="note">Carta de ejemplo. Productos y precios se adaptan a su bar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="band" aria-hidden="true"><img src="img/bar1.jpg" alt="" data-sc-parallax="-1.6"></div>
+
+<!-- 5 · NOCHES -->
+<section class="noches" data-sc-act="pan" data-sc-span="5">
+  <div data-sc-stage>
+    <div class="rail" data-sc-pan="0.04">
+      <div class="lead"><h2>Cada noche, <span>otra noche.</span></h2><p>Una semana tipo. Se adapta a lo que tenga su local.</p></div>
+      <article class="night"><img src="img/pour2.jpg" alt="Cóctel servido con luz violeta en la barra" loading="lazy"><div><small>Jueves</small><h3>Noche de clásicos</h3><p>Los de siempre a precio cerrado.</p></div></article>
+      <article class="night"><img src="img/neon1.jpg" alt="Letrero de neón naranja en una pared de azulejos" loading="lazy"><div><small>Viernes</small><h3>DJ en la barra</h3><p>Música desde las diez.</p></div></article>
+      <article class="night"><img src="img/bar2.jpg" alt="Barra con luces cálidas y botellas" loading="lazy"><div><small>Sábado</small><h3>Cóctel del barman</h3><p>Una creación nueva cada semana.</p></div></article>
+      <article class="night"><img src="img/bar5.jpg" alt="Copa de martini sobre la barra con luces azules" loading="lazy"><div><small>Domingo</small><h3>Vermut y conversación</h3><p>Tarde tranquila, sin prisa.</p></div></article>
+      <div class="endn">Eventos privados y despedidas: pregunte por la barra reservada.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · RESERVA -->
+<section class="reserva" id="reservar" data-sc-act="pin" data-sc-span="1.25">
+  <div data-sc-stage data-sc-spotlight>
+    <div class="bgd"><img src="img/cock2.jpg" alt="" style="object-position:50% 70%"></div>
+    <div class="close">
+      <h2 data-sc-cue="0.04">Su sitio en la barra <span>le espera.</span></h2>
+      <form class="form" data-sc-cue="0.04" id="rf" autocomplete="off">
+        <label>Nombre<input name="n" required placeholder="Su nombre"></label>
+        <div class="two">
+          <label>Personas<select name="p"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10 o más</option></select></label>
+          <label>Hora<select name="h"><option>20:00</option><option>21:00</option><option>22:00</option><option>23:00</option><option>00:00</option></select></label>
+        </div>
+        <label>Fecha<input type="date" name="d" required></label>
+        <button class="cta" type="submit">Reservar mesa <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <small>Se abre WhatsApp con su reserva ya escrita.</small>
+      </form>
+    </div>
+    <footer class="foot"><span>Su bar</span><span>Su dirección</span><span>Su teléfono</span><span>Su horario</span></footer>
+  </div>
+</section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>
+ScrollCraft.mount(document.body);
+(function(){
+  var act=document.getElementById('carta'),li=document.querySelectorAll('#idx li'),last=-1;
+  function tick(){
+    var p=parseFloat(getComputedStyle(act).getPropertyValue('--sc-p'))||0;
+    var i=Math.max(0,Math.min(4,Math.floor(p*5)));
+    if(i!==last){li.forEach(function(e,k){e.classList.toggle('on',k===i)});last=i}
+    requestAnimationFrame(tick);
+  }
+  tick();
+  var f=document.getElementById('rf');if(!f)return;
+  try{f.elements['d'].min=new Date().toISOString().slice(0,10)}catch(e){}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var t='Hola, quiero reservar en el bar a nombre de '+f.elements['n'].value+' para '+f.elements['p'].value+' personas el '+f.elements['d'].value+' a las '+f.elements['h'].value+'.';
+    window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>

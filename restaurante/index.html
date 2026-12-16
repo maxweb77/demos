@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo · Su restaurante a la brasa</title>
+<meta name="description" content="Demo de sitio web para restaurante: carta completa, sala y reservas.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23120d0a'/><circle cx='16' cy='17' r='6' fill='%23ff6a2b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+:root{
+  --sc-canvas:#120d0a; --sc-surface:#1b1410; --sc-ink:#f3e9dc; --sc-ink-soft:#c2b3a2;
+  --sc-accent:#ff6a2b; --sc-accent-ink:#1a0d06;
+  --sc-font-display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
+  --sc-font-text:"Instrument Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html{background:#120d0a}
+body{font-family:var(--sc-font-text);color:var(--sc-ink);background:#120d0a}
+::selection{background:#ff6a2b;color:#1a0d06}
+a{color:inherit}
+:focus-visible{outline:2px solid #ff6a2b;outline-offset:3px}
+
+/* header */
+.bar{position:fixed;z-index:60;top:0;left:0;right:0;display:flex;justify-content:flex-end;align-items:center;padding:1rem var(--sc-gutter);mix-blend-mode:normal;pointer-events:none}
+.bar>*{pointer-events:auto}
+.mark{position:fixed;z-index:61;top:1.05rem;left:var(--sc-gutter);font-family:var(--sc-font-display);font-weight:800;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none;color:#fff;mix-blend-mode:difference}
+.cta{display:inline-flex;align-items:center;gap:.6rem;background:#ff6a2b;color:#1a0d06;font-weight:600;font-size:.95rem;padding:.8rem 1.25rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .25s var(--ease),background .25s}
+.cta:active{transform:scale(.97)}
+@media(hover:hover){.cta:hover{background:#ff8450}}
+.cta svg{width:1rem;height:1rem}
+.demo{position:fixed;z-index:70;left:50%;bottom:.8rem;transform:translateX(-50%);background:rgba(18,13,10,.88);color:#f3e9dc;font-size:.72rem;padding:.45rem .9rem;border-radius:999px;border:1px solid rgba(243,233,220,.22);white-space:nowrap;backdrop-filter:blur(6px)}
+
+/* 1 HERO: fuego */
+.hero [data-sc-stage]{background:#120d0a;overflow:hidden}
+.hero .bg{position:absolute;inset:-6% 0;will-change:transform}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block;transform:scale(calc(1.04 + var(--sc-p,0)*.18))}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(18,13,10,.94) 0%,rgba(18,13,10,.7) 36%,rgba(18,13,10,.25) 70%,rgba(18,13,10,.45) 100%)}
+.hero h1{font-size:clamp(3.2rem,11.5vw,10.5rem);line-height:.88;letter-spacing:-.045em;font-weight:800;max-width:11ch}
+.hero h1 em{font-style:normal;color:#ff6a2b}
+.hero .sub{margin-top:1.25rem;font-size:clamp(1rem,1.1rem + .3vw,1.3rem);color:#e6d8c6;max-width:34rem;line-height:1.5}
+.ember{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:#ff8a3d;box-shadow:0 0 10px 2px rgba(255,120,40,.7);opacity:0;animation:rise 7s linear infinite}
+@keyframes rise{0%{transform:translate3d(0,0,0) scale(1);opacity:0}12%{opacity:.9}100%{transform:translate3d(var(--dx,30px),-80vh,0) scale(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ember{display:none}}
+
+/* 2 MANIFIESTO */
+.manifest{background:#ede2d0;color:#1c130c;--sc-ink:#1c130c;--sc-ink-soft:#5a4838;padding-block:clamp(5rem,12vw,11rem)}
+.manifest .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:end}
+.manifest h2{font-size:clamp(2.6rem,7vw,6.4rem);line-height:.95;letter-spacing:-.04em;font-weight:800;color:#1c130c}
+.manifest h2 span{color:#c2410c}
+.manifest ul{list-style:none;margin:0;padding:0;border-top:1px solid #1c130c33}
+.manifest li{display:flex;justify-content:space-between;gap:1.5rem;padding:1.1rem 0;border-bottom:1px solid #1c130c33;font-size:1.05rem;color:#3a2a1c}
+.manifest li b{font-family:var(--sc-font-display);font-weight:700;font-size:1.25rem;color:#1c130c}
+
+/* 3 MESA: camara sobre la mesa */
+.table-act{--tw:150vw}
+.table-act [data-sc-stage]{background:#2a1a10;overflow:hidden}
+.table-act .tbl{position:absolute;top:0;left:0;height:100%;width:var(--tw);will-change:transform;transform:translate3d(calc(var(--sc-p,0) * (100vw - var(--tw))),0,0)}
+.table-act .tbl img{width:100%;height:100%;object-fit:cover;display:block}
+.table-act .sh{position:absolute;inset:0;background:linear-gradient(to top,rgba(18,13,10,.88),rgba(18,13,10,0) 48%)}
+.table-act .cap{position:absolute;left:var(--sc-gutter);bottom:clamp(3.5rem,12vh,8rem);right:var(--sc-gutter);max-width:36rem}
+.table-act .cap h3{font-size:clamp(2.2rem,5.6vw,4.8rem);font-weight:800;line-height:.95;letter-spacing:-.035em}
+.table-act .cap p{margin-top:.6rem;font-size:1.1rem;color:#e6d8c6}
+.table-act .tick{position:absolute;right:var(--sc-gutter);bottom:clamp(3.5rem,12vh,8rem);font-family:var(--sc-font-display);font-size:1rem;color:#ffb48a}
+@media(max-width:700px){.table-act{--tw:310vw}}
+
+/* 4 CARTA: cinco capitulos, cinco atmosferas */
+.carta-head{background:#ede2d0;color:#1c130c;padding:clamp(4rem,9vw,8rem) var(--sc-gutter) 1rem;--sc-ink:#1c130c}
+.carta-head .row{max-width:1500px;margin:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.carta-head h2{font-size:clamp(3rem,9vw,8rem);line-height:.88;letter-spacing:-.05em;font-weight:800}
+.carta-head p{max-width:24rem;font-size:1.05rem;color:#4b3828;line-height:1.5}
+.chap{--bg:#ede2d0;--ink:#241a12;--soft:#5d4a39;--ac:#c2410c;background:var(--bg);color:var(--ink);--sc-ink:var(--ink);--sc-ink-soft:var(--soft);padding:clamp(3rem,7vw,6.5rem) var(--sc-gutter) clamp(4rem,9vw,8rem)}
+.chap .in2{max-width:1500px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.chap.flip .in2{direction:rtl}.chap.flip .in2>*{direction:ltr}
+.chap figure{margin:0;position:sticky;top:clamp(1rem,6vh,4rem);aspect-ratio:4/5;max-height:84vh;width:100%;overflow:hidden;border-radius:6px}
+.chap figure img{width:100%;height:100%;object-fit:cover;display:block}
+.chap.wide figure{aspect-ratio:5/4}
+.chap h3{font-size:clamp(3.2rem,8vw,7.5rem);line-height:.88;letter-spacing:-.05em;font-weight:800;margin:0 0 .4rem;color:var(--ink)}
+.chap .kick{color:var(--soft);font-size:1.05rem;max-width:28rem;margin:0 0 2.2rem;line-height:1.5}
+.chap ol{list-style:none;margin:0;padding:0}
+.dish{display:grid;grid-template-columns:1fr auto;gap:.2rem 1.5rem;padding:1.15rem 0;border-top:1px solid color-mix(in oklab,var(--ink) 22%,transparent)}
+.dish:last-child{border-bottom:1px solid color-mix(in oklab,var(--ink) 22%,transparent)}
+.dish b{font-family:var(--sc-font-display);font-weight:700;font-size:clamp(1.2rem,1.05rem + .5vw,1.55rem);letter-spacing:-.015em;line-height:1.15}
+.dish span.p{font-family:var(--sc-font-display);font-weight:700;font-size:1.3rem;color:var(--ac);align-self:start}
+.dish em{grid-column:1;font-style:normal;color:var(--soft);font-size:.98rem;line-height:1.45}
+.chap.c1{--bg:#ede2d0;--ink:#241a12;--soft:#5d4a39;--ac:#b4380a}
+.chap.c2{--bg:#e8b43c;--ink:#2a1706;--soft:#53350f;--ac:#7a1212}
+.chap.c3{--bg:#17110e;--ink:#f3e9dc;--soft:#c4b4a2;--ac:#ff7a3d}
+.chap.c4{--bg:#0e3a3e;--ink:#e8f2ef;--soft:#b3cfcb;--ac:#ffc857}
+.chap.c5{--bg:#f2d5ce;--ink:#3a1c21;--soft:#6e3f45;--ac:#a31238}
+.chap.c3 .dish span.p{color:#ff8b52}
+.chap .num-s{font-size:.9rem;color:var(--soft);margin-top:1.4rem}
+@media(max-width:860px){
+ .manifest .grid{grid-template-columns:1fr}
+ .chap .in2{grid-template-columns:1fr}.chap.flip .in2{direction:ltr}
+ .chap figure{position:relative;top:0;aspect-ratio:4/3;max-height:none}
+}
+
+/* 5 SALA: raíl lateral */
+.sala [data-sc-stage]{background:#120d0a;display:flex;align-items:center;overflow:hidden}
+.rail{display:flex;gap:clamp(1rem,3vw,2.5rem);align-items:center;padding:0 var(--sc-gutter);will-change:transform}
+.rail .lead{flex:0 0 min(78vw,30rem)}
+.rail .lead h2{font-size:clamp(2.6rem,6.5vw,5.6rem);line-height:.92;letter-spacing:-.045em;font-weight:800}
+.rail .lead p{margin-top:1rem;color:#c2b3a2;max-width:24rem;line-height:1.5}
+.rail figure{margin:0;flex:0 0 clamp(18rem,56vw,50rem);position:relative}
+.rail figure img{width:100%;height:clamp(18rem,62vh,36rem);object-fit:cover;display:block;border-radius:6px}
+.rail figure:nth-of-type(even) img{height:clamp(16rem,52vh,30rem)}
+.rail figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(18,13,10,.82);padding:.5rem .8rem;border-radius:4px;font-size:.95rem}
+.rail .end{flex:0 0 min(70vw,26rem)}
+.rail .end p{font-family:var(--sc-font-display);font-weight:700;font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1.05;letter-spacing:-.03em}
+
+/* 6 RESERVA */
+.reserva{background:#120d0a}
+.reserva [data-sc-stage]{background:#120d0a;overflow:hidden}
+.reserva .bgd{position:absolute;inset:0}
+.reserva .bgd img{width:100%;height:100%;object-fit:cover;opacity:.42;display:block}
+.reserva .bgd::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 30% 50%,rgba(18,13,10,.35),rgba(18,13,10,.9))}
+.close{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding:0 var(--sc-gutter)}
+.close h2{font-size:clamp(3rem,8.4vw,8rem);line-height:.9;letter-spacing:-.05em;font-weight:800}
+.close h2 span{color:#ff6a2b}
+.form{display:grid;gap:.9rem;background:rgba(27,20,16,.88);padding:clamp(1.2rem,2.4vw,2rem);border:1px solid rgba(243,233,220,.16);border-radius:10px}
+.form label{display:grid;gap:.35rem;font-size:.85rem;color:#c2b3a2}
+.form input,.form select{font:inherit;font-size:1rem;color:#f3e9dc;background:#120d0a;border:1px solid rgba(243,233,220,.25);border-radius:6px;padding:.75rem .85rem;min-height:2.75rem;color-scheme:dark}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.form .cta{justify-content:center;margin-top:.3rem}
+.form small{color:#a99a89;font-size:.8rem}
+.foot{position:absolute;z-index:3;left:var(--sc-gutter);right:var(--sc-gutter);bottom:3.2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#b8a996;font-size:.88rem}
+@media(max-width:860px){
+ .close{grid-template-columns:1fr;align-content:center;gap:1.2rem;padding-top:4.5rem}
+ .close h2{font-size:clamp(2.6rem,13vw,4rem)}
+ .form{padding:1rem;gap:.65rem}.form label{font-size:.8rem}.form input,.form select{padding:.6rem .75rem;min-height:2.5rem}
+ .foot{bottom:3.1rem;font-size:.78rem}
+ .hero h1{font-size:clamp(3rem,15vw,5rem)}
+}
+</style>
+</head>
+<body>
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<a class="mark" href="#top">Su restaurante</a>
+<header class="bar">
+    <a class="cta" href="#reservar">Reservar mesa</a>
+</header>
+<div class="demo">Demo · diseño de ejemplo para su negocio</div>
+
+<main id="top">
+
+<!-- 1 · FUEGO -->
+<section class="hero" data-sc-act="pin" data-sc-span="2.2">
+  <div data-sc-stage>
+    <div class="bg" data-sc-parallax="-1.2"><img src="img/hall.jpg" alt="Comedor del restaurante con mesas y luz cálida" width="1600" height="1067"></div>
+    <div class="shade"></div>
+    <div class="sc-copy sc-copy--lead" data-sc-cue="0 0.7 0">
+      <h1>Fuego, sal <em>y tiempo.</em></h1>
+      <p class="sub">Cocina a la brasa, producto de mercado y una mesa larga para compartirlo todo.</p>
+    </div>
+    <div class="sc-copy sc-copy--lead" data-sc-cue="0.62" style="bottom:clamp(3rem,12vh,9rem)">
+      <h1 style="font-size:clamp(2.6rem,8vw,7rem)">Aquí no hay prisa. <em>Hay brasa.</em></h1>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · MANIFIESTO -->
+<section class="manifest" data-sc-act="flow">
+  <div class="sc-wrap">
+    <div class="grid" data-sc-in data-sc-stagger="90">
+      <h2>Se cocina a la vista. Se come <span>despacio.</span></h2>
+      <ul>
+        <li><b>Cocina abierta</b><span>mira cómo se hace</span></li>
+        <li><b>Producto de mercado</b><span>la carta cambia con él</span></li>
+        <li><b>Platos para compartir</b><span>todo al centro de la mesa</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · LA MESA -->
+<section class="table-act" data-sc-act="pin" data-sc-span="3.6">
+  <div data-sc-stage>
+    <div class="tbl"><img src="img/flat.jpg" alt="Mesa vista desde arriba con varios platos para compartir" width="1600" height="1066"></div>
+    <div class="sh"></div>
+    <div class="cap" data-sc-cue="0 0.26 0"><h3>Costillar glaseado</h3><p>Horas de horno y un último golpe de brasa.</p></div>
+    <div class="cap" data-sc-cue="0.22 0.5"><h3>Croquetas caseras</h3><p>Crujientes por fuera, cremosas por dentro.</p></div>
+    <div class="cap" data-sc-cue="0.46 0.76"><h3>Bao de cerdo ibérico</h3><p>Pan al vapor, cerdo desmechado, col y cebolla encurtida.</p></div>
+    <div class="cap" data-sc-cue="0.72"><h3>Albóndigas en salsa</h3><p>Caseras, con su salsa de tomate y pan para mojar.</p></div>
+  </div>
+</section>
+
+<!-- 4 · LA CARTA -->
+<section class="carta-head" id="carta" data-sc-act="flow">
+  <div class="row" data-sc-in data-sc-stagger="80">
+    <h2>La carta.</h2>
+    <p>Cinco capítulos. Pida para compartir y deje que lleguen en el orden en que salen de la cocina.</p>
+  </div>
+</section>
+
+<section class="chap c1" data-sc-act="flow">
+  <div class="in2">
+    <figure data-sc-reveal="up" data-sc-reveal-at="0.06 0.4"><img src="img/tapas.jpg" alt="Tapas variadas en la barra" loading="lazy"></figure>
+    <div data-sc-in data-sc-stagger="60">
+      <h3>Para picar</h3>
+      <p class="kick">Para abrir boca mientras decide lo demás.</p>
+      <ol>
+        <li class="dish"><b>Jamón ibérico de bellota</b><span class="p">24 €</span><em>Cortado a cuchillo, con pan de cristal.</em></li>
+        <li class="dish"><b>Croquetas caseras</b><span class="p">10 €</span><em>De jamón, seis unidades.</em></li>
+        <li class="dish"><b>Bao de cerdo ibérico</b><span class="p">11 €</span><em>Dos unidades, col y cebolla encurtida.</em></li>
+        <li class="dish"><b>Remolacha asada</b><span class="p">10 €</span><em>Queso de cabra, avellanas, aceite de oliva.</em></li>
+        <li class="dish"><b>Pan de cristal con tomate</b><span class="p">5 €</span><em>Tomate rallado, ajo y sal en escamas.</em></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="chap c2 flip wide" data-sc-act="flow">
+  <div class="in2">
+    <figure data-sc-reveal="left" data-sc-reveal-at="0.06 0.4"><img src="img/paella1.jpg" alt="Arroz de marisco con gambas y mejillones" loading="lazy"></figure>
+    <div data-sc-in data-sc-stagger="60">
+      <h3>Arroces</h3>
+      <p class="kick">Se hacen al momento. Cuente unos 25 minutos y disfrute la espera.</p>
+      <ol>
+        <li class="dish"><b>Arroz de marisco</b><span class="p">21 €</span><em>Gamba, mejillón y almeja. Precio por persona, mínimo dos.</em></li>
+        <li class="dish"><b>Paella valenciana</b><span class="p">19 €</span><em>Pollo, conejo, garrofón y judía verde.</em></li>
+        <li class="dish"><b>Arroz negro con alioli</b><span class="p">20 €</span><em>Calamar y sepia, alioli suave.</em></li>
+        <li class="dish"><b>Arroz del señorito</b><span class="p">22 €</span><em>Todo pelado, para comer sin mancharse.</em></li>
+        <li class="dish"><b>Fideuà</b><span class="p">18 €</span><em>Fideo fino, caldo de pescado y limón.</em></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="chap c3" data-sc-act="flow">
+  <div class="in2">
+    <figure data-sc-reveal="iris" data-sc-reveal-at="0.06 0.44"><img src="img/steak1.jpg" alt="Carne a la brasa en sartén de hierro con una copa de vino tinto" loading="lazy"></figure>
+    <div data-sc-in data-sc-stagger="60">
+      <h3>A la brasa</h3>
+      <p class="kick">Encina y carbón. El punto lo decide usted.</p>
+      <ol>
+        <li class="dish"><b>Chuletón madurado</b><span class="p">58 €</span><em>Un kilo, treinta días de maduración. Para dos.</em></li>
+        <li class="dish"><b>Entrecot de ternera</b><span class="p">24 €</span><em>Con patatas y pimientos asados.</em></li>
+        <li class="dish"><b>Presa ibérica</b><span class="p">19 €</span><em>Jugosa, con sal gorda y mojo.</em></li>
+        <li class="dish"><b>Pollo de corral al ajillo</b><span class="p">15 €</span><em>Medio pollo, ajo dorado y perejil.</em></li>
+        <li class="dish"><b>Verduras a la brasa</b><span class="p">11 €</span><em>De temporada, con salsa romesco.</em></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="chap c4 flip wide" data-sc-act="flow">
+  <div class="in2">
+    <figure data-sc-reveal="right" data-sc-reveal-at="0.06 0.4"><img src="img/fish2.jpg" alt="Fuente de marisco con gambas, vieiras y mejillones" loading="lazy"></figure>
+    <div data-sc-in data-sc-stagger="60">
+      <h3>Del mar</h3>
+      <p class="kick">Lo que traiga la lonja esta mañana.</p>
+      <ol>
+        <li class="dish"><b>Pulpo a la brasa</b><span class="p">21 €</span><em>Puré de patata ahumado y pimentón.</em></li>
+        <li class="dish"><b>Gambas al ajillo</b><span class="p">16 €</span><em>En cazuela de barro, con guindilla.</em></li>
+        <li class="dish"><b>Fuente de marisco</b><span class="p">32 €</span><em>Gamba, vieira y mejillón. Para compartir.</em></li>
+        <li class="dish"><b>Sardinas a la brasa</b><span class="p">14 €</span><em>Con ensalada de tomate y patata cocida.</em></li>
+        <li class="dish"><b>Pescado del día</b><span class="p">según mercado</span><em>Pregunte en sala qué ha llegado.</em></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="chap c5" data-sc-act="flow">
+  <div class="in2">
+    <figure data-sc-reveal="up" data-sc-reveal-at="0.06 0.4"><img src="img/tiramisu.jpg" alt="Tiramisú con naranja y granada" loading="lazy"></figure>
+    <div data-sc-in data-sc-stagger="60">
+      <h3>Dulces</h3>
+      <p class="kick">Hechos en casa cada mañana.</p>
+      <ol>
+        <li class="dish"><b>Tiramisú de la casa</b><span class="p">7 €</span><em>Café, mascarpone y cacao.</em></li>
+        <li class="dish"><b>Tarta de queso</b><span class="p">7 €</span><em>Cremosa, al horno, con mermelada de temporada.</em></li>
+        <li class="dish"><b>Crema catalana</b><span class="p">6 €</span><em>Azúcar quemado al momento.</em></li>
+        <li class="dish"><b>Torrija caramelizada</b><span class="p">8 €</span><em>Con helado de vainilla.</em></li>
+        <li class="dish"><b>Helado artesano</b><span class="p">6 €</span><em>Tres bolas a elegir.</em></li>
+      </ol>
+      <p class="num-s">Carta de ejemplo. Platos y precios se adaptan a su cocina.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · LA SALA -->
+<section class="sala" data-sc-act="pan" data-sc-span="5">
+  <div data-sc-stage>
+    <div class="rail" data-sc-pan="0.04">
+      <div class="lead"><h2>La sala, <br>la cocina, <br>la mesa.</h2><p>Un sitio para quedarse. Mesas altas, mesa larga y una cocina que se ve desde cualquier silla.</p></div>
+      <figure><img src="img/hall.jpg" alt="Sala del restaurante con mesas y luz cálida" loading="lazy"><figcaption>El comedor</figcaption></figure>
+      <figure><img src="img/long.jpg" alt="Mesa larga para grupos" loading="lazy"><figcaption>La mesa larga, para grupos</figcaption></figure>
+      <figure><img src="img/dining.jpg" alt="Mesas del comedor preparadas" loading="lazy"><figcaption>Cenas tranquilas</figcaption></figure>
+      <figure><img src="img/bowls.jpg" alt="Platos de la cocina" loading="lazy"><figcaption>Desde la cocina</figcaption></figure>
+      <div class="end"><p>Grupos, cumpleaños y cenas de empresa: se reserva la mesa larga.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · RESERVA -->
+<section class="reserva" id="reservar" data-sc-act="pin" data-sc-span="1.25">
+  <div data-sc-stage>
+    <div class="bgd"><img src="img/long.jpg" alt=""></div>
+    <div class="close">
+      <h2 data-sc-cue="0.04">Una mesa<br>le <span>espera.</span></h2>
+      <form class="form" data-sc-cue="0.04" id="rf" autocomplete="off">
+        <label>Nombre<input name="n" required placeholder="Su nombre"></label>
+        <div class="two">
+          <label>Personas<select name="p"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10 o más</option></select></label>
+          <label>Hora<select name="h"><option>13:30</option><option>14:00</option><option>14:30</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label>
+        </div>
+        <label>Fecha<input type="date" name="d" required></label>
+        <button class="cta" type="submit">Reservar mesa <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <small>Se abre WhatsApp con su reserva ya escrita.</small>
+      </form>
+    </div>
+    <footer class="foot"><span>Su restaurante</span><span>Su dirección</span><span>Su teléfono</span><span>Su horario</span></footer>
+  </div>
+</section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>
+ScrollCraft.mount(document.body);
+(function(){
+  var f=document.getElementById('rf');if(!f)return;
+  var d=f.elements['d'];try{d.min=new Date().toISOString().slice(0,10)}catch(e){}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var t='Hola, quiero reservar mesa a nombre de '+f.elements['n'].value+' para '+f.elements['p'].value+' personas el '+f.elements['d'].value+' a las '+f.elements['h'].value+'.';
+    window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>

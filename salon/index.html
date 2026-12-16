@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo · Su salón de belleza</title>
+<meta name="description" content="Demo de sitio web para salón de belleza: servicios, tarifas y cita online.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2316301f'/><circle cx='16' cy='16' r='7' fill='none' stroke='%23f2f0ea' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+:root{
+  --sc-canvas:#f2f0ea;--sc-surface:#e6e3da;--sc-ink:#16301f;--sc-ink-soft:#4a5d50;
+  --sc-accent:#d94a35;--sc-accent-ink:#fff;
+  --sc-font-display:"Cormorant Garamond",Georgia,serif;
+  --sc-font-text:"Jost",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html{background:#f2f0ea}
+body{font-family:var(--sc-font-text);color:#16301f;background:#f2f0ea}
+::selection{background:#d94a35;color:#fff}
+a{color:inherit}
+:focus-visible{outline:2px solid #d94a35;outline-offset:3px}
+h1,h2,h3{font-family:var(--sc-font-display);font-weight:500;margin:0}
+
+.bar{position:fixed;z-index:60;top:0;left:0;right:0;display:flex;justify-content:flex-end;align-items:center;padding:1rem var(--sc-gutter);pointer-events:none}
+.bar>*{pointer-events:auto}
+.mark{position:fixed;z-index:61;top:1.05rem;left:var(--sc-gutter);font-family:var(--sc-font-display);font-weight:600;font-size:1.5rem;text-decoration:none;color:#fff;mix-blend-mode:difference}
+.cta{display:inline-flex;align-items:center;gap:.6rem;background:#d94a35;color:#fff;font-weight:500;font-size:.95rem;padding:.8rem 1.4rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .25s var(--ease),background .25s}
+.cta:active{transform:scale(.97)}
+@media(hover:hover){.cta:hover{background:#c23b27}}
+.cta svg{width:1rem;height:1rem}
+.demo{position:fixed;z-index:70;left:50%;bottom:.8rem;transform:translateX(-50%);background:rgba(242,240,234,.92);color:#16301f;font-size:.72rem;padding:.45rem .9rem;border-radius:999px;border:1px solid rgba(22,48,31,.25);white-space:nowrap}
+
+/* 1 hero: el espejo se abre */
+.hero [data-sc-stage]{background:#f2f0ea;overflow:hidden}
+.hero .room{position:absolute;inset:0;clip-path:circle(calc(26vmin + var(--sc-p,0) * 135vmax) at 50% 47%);will-change:clip-path}
+.hero .room img{width:100%;height:100%;object-fit:cover;object-position:30% 50%;display:block;transform:scale(calc(1.1 - var(--sc-p,0)*.1))}
+.hero .ring{position:absolute;left:50%;top:47%;width:calc(52vmin + 4px);height:calc(52vmin + 4px);margin:calc(26vmin*-1 - 2px) 0 0 calc(26vmin*-1 - 2px);border:2px solid #16301f;border-radius:50%;opacity:calc(1 - var(--sc-p,0)*6);pointer-events:none}
+.hero h1{font-size:clamp(3rem,9.4vw,9rem);line-height:.88;letter-spacing:-.025em;font-weight:500}
+.hero h1 em{color:#d94a35}
+.hero .t1{position:absolute;left:0;right:0;bottom:clamp(2.6rem,9vh,6rem);text-align:center}
+.hero .t1 h1{font-size:clamp(2.6rem,7.4vw,7rem)}
+.hero .tl{position:absolute;left:var(--sc-gutter);top:5.4rem;font-size:.9rem;color:#4a5d50;max-width:14rem;line-height:1.5}
+.hero .tr{position:absolute;right:var(--sc-gutter);top:5.4rem;font-size:.9rem;color:#4a5d50;text-align:right;line-height:1.5}
+.hero .t2{position:absolute;left:var(--sc-gutter);bottom:clamp(3rem,12vh,8rem);color:#fff;max-width:44rem;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.hero .t2 h1{color:#fff}
+.hero .sh{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,14,.7),rgba(10,22,14,0) 55%);opacity:calc((var(--sc-p,0) - .45) * 3)}
+@media(max-width:700px){.hero .tl,.hero .tr{display:none}}
+
+/* 2 servicios: arcos */
+.serv{background:#dfe5d8;padding-block:clamp(4.5rem,10vw,9rem);overflow:hidden}
+.serv .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2.5rem,6vw,5rem)}
+.serv h2{font-size:clamp(3rem,8vw,7.4rem);line-height:.9;letter-spacing:-.03em}
+.serv h2 em{color:#d94a35}
+.serv .hd p{max-width:22rem;color:#3d5144;line-height:1.55}
+.arcs{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.8rem,2vw,1.8rem);align-items:start}
+.arc{margin:0}
+.arc:nth-child(2){margin-top:clamp(2rem,6vw,5rem)}
+.arc:nth-child(4){margin-top:clamp(1rem,3vw,2.5rem)}
+.arc .im{aspect-ratio:3/4.1;border-radius:999px 999px 8px 8px;overflow:hidden}
+.arc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.arc h3{font-size:clamp(1.7rem,2.6vw,2.4rem);margin:1rem 0 .2rem;letter-spacing:-.01em}
+.arc p{margin:0;color:#3d5144;font-size:.98rem;line-height:1.45}
+.arc .from{margin-top:.5rem;font-weight:500;color:#d94a35}
+@media(max-width:860px){.arcs{grid-template-columns:1fr 1fr}.arc:nth-child(n){margin-top:0}.arc:nth-child(even){margin-top:2rem}}
+
+/* 3 visita: pasos */
+.visita{background:#16301f}
+.visita [data-sc-stage]{background:#16301f;overflow:hidden}
+.visita .ph{position:absolute;right:var(--sc-gutter);top:50%;height:min(76vh,44rem);margin-top:calc(min(76vh,44rem)/-2);aspect-ratio:4/5;border-radius:999px 999px 8px 8px;overflow:hidden}
+.visita .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.visita .st{position:absolute;left:var(--sc-gutter);top:50%;transform:translateY(-50%);max-width:min(36rem,46vw);color:#f2f0ea}
+.visita .st small{font-size:.95rem;color:#f0a79b;font-weight:500;letter-spacing:.04em}
+.visita .st h3{font-size:clamp(3rem,7vw,6.4rem);line-height:.9;letter-spacing:-.03em;margin:.5rem 0 1rem;color:#f2f0ea}
+.visita .st p{margin:0;font-size:1.15rem;line-height:1.55;color:#c9d6cb;max-width:26rem}
+.visita .ttl{position:absolute;left:var(--sc-gutter);top:5.2rem;color:#9fb5a5;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:860px){
+ .visita .ph{left:var(--sc-gutter);right:var(--sc-gutter);top:5rem;margin-top:0;height:42svh;aspect-ratio:auto;border-radius:999px 999px 8px 8px/ 60% 60% 8px 8px}
+ .visita .st{top:auto;bottom:3.6rem;transform:none;max-width:none;right:var(--sc-gutter)}
+ .visita .st h3{font-size:clamp(2.4rem,12vw,3.4rem);margin:.3rem 0 .6rem}
+ .visita .st p{font-size:1rem}
+ .visita .ttl{display:none}
+}
+
+/* 4 tarifas */
+.tar{background:#f2f0ea;padding-block:clamp(4.5rem,10vw,9rem)}
+.tar h2{font-size:clamp(3rem,8vw,7.4rem);line-height:.9;letter-spacing:-.03em}
+.tar .cols{margin-top:clamp(2rem,5vw,4rem);display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.5rem,5vw,5rem)}
+.tar h3{font-size:1.9rem;padding-bottom:.6rem;border-bottom:2px solid #16301f}
+.tar ul{list-style:none;margin:0 0 2.5rem;padding:0}
+.tar li{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-bottom:1px solid #16301f26;font-size:1.05rem}
+.tar li i{font-style:normal;color:#4a5d50;font-size:.9rem;margin-left:.5rem}
+.tar li span{font-weight:500;font-variant-numeric:tabular-nums}
+.tar .note{color:#4a5d50;font-size:.9rem}
+@media(max-width:860px){.tar .cols{grid-template-columns:1fr}}
+
+/* 5 salon: tres planos */
+.espacio{background:#e6e3da;padding-block:clamp(3rem,7vw,6rem)}
+.espacio .row{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(.8rem,2vw,1.6rem);align-items:center}
+.espacio figure{margin:0;overflow:hidden;border-radius:8px}
+.espacio img{width:100%;height:100%;object-fit:cover;display:block}
+.espacio .a{grid-column:1/8;aspect-ratio:3/2}
+.espacio .b{grid-column:8/13;aspect-ratio:3/4;border-radius:999px 999px 8px 8px}
+.espacio .c{grid-column:2/8;aspect-ratio:3/2;margin-top:clamp(.8rem,2vw,1.6rem)}
+.espacio .txt{grid-column:8/13;font-family:var(--sc-font-display);font-size:clamp(1.8rem,3.2vw,3rem);line-height:1.05;letter-spacing:-.01em}
+.espacio .txt em{color:#d94a35}
+@media(max-width:860px){.espacio .a,.espacio .b,.espacio .c,.espacio .txt{grid-column:1/-1}.espacio .b{aspect-ratio:3/3.6}}
+
+/* 6 cita */
+.cita{background:#efd7d2}
+.cita [data-sc-stage]{background:#efd7d2;overflow:hidden}
+.cita .bgd{position:absolute;inset:0}
+.cita .bgd img{width:100%;height:100%;object-fit:cover;opacity:.22;display:block}
+.close{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,5rem);align-items:center;padding:3.5rem var(--sc-gutter) 0}
+.close h2{font-size:clamp(3rem,7.4vw,7rem);line-height:.9;letter-spacing:-.03em;color:#16301f}
+.close h2 em{color:#d94a35}
+.close .lead{margin:1rem 0 0;max-width:24rem;line-height:1.5;color:#3d5144}
+.pick{background:#f2f0ea;border-radius:14px;padding:clamp(1rem,2vw,1.6rem);box-shadow:0 20px 60px -30px rgba(22,48,31,.5)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips button{font:inherit;font-size:.92rem;border:1.5px solid #16301f;background:transparent;color:#16301f;border-radius:999px;padding:.55rem .95rem;min-height:2.5rem;cursor:pointer;transition:background .2s,color .2s,transform .2s var(--ease)}
+.chips button:active{transform:scale(.97)}
+.chips button[aria-pressed="true"]{background:#16301f;color:#f2f0ea}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin:1.1rem 0 .8rem;padding-top:1rem;border-top:1px solid #16301f33}
+.sum b{font-family:var(--sc-font-display);font-weight:600;font-size:2.2rem;line-height:1}
+.sum span{color:#4a5d50;font-size:.95rem}
+.pick .row2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.8rem}
+.pick input{font:inherit;font-size:1rem;color:#16301f;background:#fff;border:1px solid #16301f44;border-radius:8px;padding:.7rem .8rem;min-height:2.6rem;width:100%}
+.pick .cta{width:100%;justify-content:center}
+.pick .cta[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.foot{position:absolute;z-index:3;left:var(--sc-gutter);right:var(--sc-gutter);bottom:3.2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#4a5d50;font-size:.88rem}
+@media(max-width:860px){
+ .close{grid-template-columns:1fr;align-content:center;gap:1rem;padding-top:4.4rem}
+ .close h2{font-size:clamp(2.4rem,13vw,3.6rem)}
+ .close .lead{display:none}
+ .chips button{font-size:.82rem;padding:.4rem .7rem;min-height:2.2rem}
+ .sum{margin:.8rem 0 .6rem;padding-top:.7rem}.sum b{font-size:1.7rem}
+ .foot{bottom:3.1rem;font-size:.78rem}
+ .hero h1{font-size:clamp(2.6rem,13vw,4rem)}
+}
+</style>
+</head>
+<body>
+<span data-sc-progress></span>
+
+<a class="mark" href="#top">Su salón</a>
+<header class="bar">
+    <a class="cta" href="#cita">Pedir cita</a>
+</header>
+<div class="demo">Demo · diseño de ejemplo para su negocio</div>
+
+<main id="top">
+
+<!-- 1 · EL ESPEJO SE ABRE -->
+<section class="hero" data-sc-act="pin" data-sc-span="2.4">
+  <div data-sc-stage>
+    <div class="tl" data-sc-cue="0 0.3 0">Peluquería, uñas, estética y pestañas bajo un mismo techo.</div>
+    <div class="tr" data-sc-cue="0 0.3 0">Su horario<br>Con cita previa</div>
+    <div class="room"><img src="img/brick.jpg" alt="Interior del salón con espejos redondos, sillones negros y pared de ladrillo" width="1500" height="1000"></div>
+    <div class="ring"></div>
+    <div class="sh"></div>
+    <div class="t1" data-sc-cue="0 0.34 0"><h1>Mírese <em>despacio.</em></h1></div>
+    <div class="t2" data-sc-cue="0.62"><h1 style="font-size:clamp(2.6rem,6.6vw,6.2rem)">Un salón para quedarse más de lo previsto.</h1></div>
+  </div>
+</section>
+
+<!-- 2 · SERVICIOS -->
+<section class="serv" id="servicios" data-sc-act="flow">
+  <div class="sc-wrap">
+    <div class="hd" data-sc-in data-sc-stagger="80">
+      <h2>Cuatro oficios, <em>una cita.</em></h2>
+      <p>Venga a lo que necesite o combine varios servicios en la misma visita. Le ahorramos idas y venidas.</p>
+    </div>
+    <div class="arcs">
+      <figure class="arc" data-sc-parallax="0.7"><div class="im"><img src="img/blow.jpg" alt="Peluquera secando el pelo con cepillo" loading="lazy"></div><h3>Peluquería</h3><p>Corte, color, mechas, peinados y tratamientos.</p><div class="from">desde 28 €</div></figure>
+      <figure class="arc" data-sc-parallax="-0.5"><div class="im"><img src="img/nails.jpg" alt="Manicura con lámpara de secado" loading="lazy"></div><h3>Uñas</h3><p>Manicura clásica, semipermanente y diseños.</p><div class="from">desde 18 €</div></figure>
+      <figure class="arc" data-sc-parallax="0.9"><div class="im"><img src="img/facial.jpg" alt="Tratamiento facial con mascarilla" loading="lazy"></div><h3>Estética</h3><p>Limpiezas faciales, tratamientos e hidratación.</p><div class="from">desde 45 €</div></figure>
+      <figure class="arc" data-sc-parallax="-0.8"><div class="im"><img src="img/lashes.jpg" alt="Aplicación de pestañas pelo a pelo" loading="lazy"></div><h3>Pestañas</h3><p>Pelo a pelo, lifting y tinte.</p><div class="from">desde 35 €</div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · SU VISITA -->
+<section class="visita" id="visita" data-sc-act="pin" data-sc-span="5">
+  <div data-sc-stage>
+    <div class="ttl">Su visita, paso a paso</div>
+    <figure class="ph" data-sc-cue="0 0.24 0"><img src="img/cape.jpg" alt="Peluquera colocando la capa a una clienta sonriente"></figure>
+    <figure class="ph" data-sc-cue="0.2 0.49"><img src="img/wash.jpg" alt="Lavado del cabello en el lavacabezas" style="object-position:40% 50%"></figure>
+    <figure class="ph" data-sc-cue="0.45 0.74"><img src="img/in6.jpg" alt="Espejo redondo iluminado reflejando el trabajo de la peluquera" style="object-position:50% 40%"></figure>
+    <figure class="ph" data-sc-cue="0.7 1 0.12 0"><img src="img/updo.jpg" alt="Peluquera terminando un recogido" style="object-position:50% 35%"></figure>
+
+    <div class="st" data-sc-cue="0 0.24 0"><small>PRIMERO</small><h3>Hablamos.</h3><p>Antes de tocar nada, escuchamos qué quiere y qué no. Sin prisas, sin sorpresas.</p></div>
+    <div class="st" data-sc-cue="0.2 0.49"><small>DESPUÉS</small><h3>Se relaja.</h3><p>Lavado con masaje y productos elegidos para su cabello.</p></div>
+    <div class="st" data-sc-cue="0.45 0.74"><small>ENTONCES</small><h3>Trabajamos.</h3><p>Corte, color o peinado, explicándole cada paso si lo desea.</p></div>
+    <div class="st" data-sc-cue="0.7 1 0.12 0"><small>POR ÚLTIMO</small><h3>Se mira.</h3><p>Y se lleva a casa la forma de repetirlo usted sola.</p></div>
+  </div>
+</section>
+
+<!-- 4 · TARIFAS -->
+<section class="tar" id="tarifas" data-sc-act="flow">
+  <div class="sc-wrap">
+    <h2 data-sc-in>Tarifas claras.</h2>
+    <div class="cols" data-sc-in data-sc-stagger="100">
+      <div>
+        <h3>Peluquería</h3>
+        <ul>
+          <li><span>Corte y peinado<i>45 min</i></span><span>28 €</span></li>
+          <li><span>Lavado y secado<i>30 min</i></span><span>18 €</span></li>
+          <li><span>Color de raíz<i>90 min</i></span><span>45 €</span></li>
+          <li><span>Mechas<i>2 h 30</i></span><span>85 €</span></li>
+          <li><span>Tratamiento hidratante<i>30 min</i></span><span>22 €</span></li>
+          <li><span>Recogido<i>60 min</i></span><span>40 €</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Uñas, estética y pestañas</h3>
+        <ul>
+          <li><span>Manicura<i>40 min</i></span><span>18 €</span></li>
+          <li><span>Manicura semipermanente<i>50 min</i></span><span>25 €</span></li>
+          <li><span>Limpieza facial<i>60 min</i></span><span>45 €</span></li>
+          <li><span>Lifting de pestañas<i>60 min</i></span><span>35 €</span></li>
+          <li><span>Pestañas pelo a pelo<i>90 min</i></span><span>55 €</span></li>
+        </ul>
+        <p class="note">Tarifas de ejemplo. Servicios y precios se adaptan a su salón.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · EL ESPACIO -->
+<section class="espacio" data-sc-act="flow">
+  <div class="sc-wrap">
+    <div class="row">
+      <figure class="a" data-sc-reveal="left" data-sc-reveal-at="0 0.3"><img src="img/in4.jpg" alt="Puestos de peluquería con espejos alargados y suelo de mármol" loading="lazy"></figure>
+      <figure class="b" data-sc-reveal="up" data-sc-reveal-at="0.03 0.34"><img src="img/in1.jpg" alt="Sillones rosa frente a un espejo largo" loading="lazy" style="object-position:35% 50%"></figure>
+      <figure class="c" data-sc-reveal="right" data-sc-reveal-at="0.08 0.4"><img src="img/in3.jpg" alt="Zona de maquillaje con espejos decorativos" loading="lazy"></figure>
+      <div class="txt" data-sc-in>Luz natural, espejos grandes y <em>tiempo para usted.</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · CITA -->
+<section class="cita" id="cita" data-sc-act="pin" data-sc-span="1.4">
+  <div data-sc-stage>
+    <div class="bgd"><img src="img/in5.jpg" alt=""></div>
+    <div class="close">
+      <div data-sc-cue="0.04">
+        <h2>Elija y <em>reserve.</em></h2>
+        <p class="lead">Marque lo que le apetece. Calculamos el precio y la duración y le abrimos WhatsApp con la cita escrita.</p>
+      </div>
+      <div class="pick" data-sc-cue="0.04">
+        <div class="chips" id="chips" role="group" aria-label="Servicios">
+          <button type="button" aria-pressed="false" data-p="28" data-t="45">Corte y peinado</button>
+          <button type="button" aria-pressed="false" data-p="18" data-t="30">Lavado y secado</button>
+          <button type="button" aria-pressed="false" data-p="45" data-t="90">Color de raíz</button>
+          <button type="button" aria-pressed="false" data-p="85" data-t="150">Mechas</button>
+          <button type="button" aria-pressed="false" data-p="25" data-t="50">Semipermanente</button>
+          <button type="button" aria-pressed="false" data-p="45" data-t="60">Limpieza facial</button>
+          <button type="button" aria-pressed="false" data-p="55" data-t="90">Pestañas</button>
+        </div>
+        <div class="sum"><b id="tot">0 €</b><span id="dur">Elija al menos un servicio</span></div>
+        <div class="row2"><input id="nm" placeholder="Su nombre" aria-label="Su nombre"><input id="dt" type="date" aria-label="Fecha"></div>
+        <a class="cta" id="go" href="#" aria-disabled="true" target="_blank" rel="noopener">Pedir cita <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+    <footer class="foot"><span>Su salón</span><span>Su dirección</span><span>Su teléfono</span><span>Su horario</span></footer>
+  </div>
+</section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>
+ScrollCraft.mount(document.body);
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('#chips button')),tot=document.getElementById('tot'),dur=document.getElementById('dur'),go=document.getElementById('go'),nm=document.getElementById('nm'),dt=document.getElementById('dt');
+  try{dt.min=new Date().toISOString().slice(0,10)}catch(e){}
+  function upd(){
+    var p=0,t=0,names=[];
+    chips.forEach(function(b){if(b.getAttribute('aria-pressed')==='true'){p+=+b.dataset.p;t+=+b.dataset.t;names.push(b.textContent)}});
+    tot.textContent=p+' €';
+    var h=Math.floor(t/60),m=t%60;
+    dur.textContent=names.length?('Duración aproximada: '+(h?h+' h ':'')+(m?m+' min':'')):'Elija al menos un servicio';
+    if(!names.length){go.setAttribute('aria-disabled','true');go.href='#';return}
+    go.setAttribute('aria-disabled','false');
+    var msg='Hola, quiero pedir cita'+(nm.value?' a nombre de '+nm.value:'')+' para: '+names.join(', ')+(dt.value?'. Fecha: '+dt.value:'')+'. Total aprox. '+p+' €.';
+    go.href='https://wa.me/?text='+encodeURIComponent(msg);
+  }
+  chips.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd()})});
+  nm.addEventListener('input',upd);dt.addEventListener('input',upd);upd();
+})();
+</script>
+</body>
+</html>
