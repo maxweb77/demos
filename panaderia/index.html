@@ -1,0 +1,114 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo · Su panadería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--hl:#e5e7eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#000;font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.5;overflow-x:hidden}
+.d{font-family:Anton,'Bebas Neue',Oswald,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.006em}
+.n{font-family:Jost,'Futura PT',sans-serif;font-weight:500;font-size:13px;letter-spacing:.062em;text-transform:uppercase;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.tl{border-bottom:1px solid #000;padding-bottom:1px;display:inline-block;transition:.2s}.tl:hover{opacity:.5}
+.mast{padding:20px clamp(12px,2vw,24px) 6px;overflow:hidden;white-space:nowrap}
+.mast h1{display:inline-block;line-height:.8;font-size:20vw;transform-origin:left}
+.nv{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(12px,2vw,24px);border-bottom:1px solid var(--hl);border-top:1px solid #000;position:relative;z-index:5;background:#fff}
+.nv nav{display:flex;gap:30px}.nv nav a.act{border-bottom:1px solid #000}
+/* hero carousel */
+.hero{position:relative;height:calc(100vh - 150px);min-height:540px;overflow:hidden;background:#111;color:#fff}
+.hero .im{position:absolute;inset:-6% 0;background-size:cover;background-position:center;opacity:0;transition:opacity .9s;will-change:transform}
+.hero .im.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,.05) 55%)}
+.hero .c{position:absolute;left:clamp(12px,2vw,24px);bottom:clamp(30px,8vh,70px);z-index:3;max-width:900px}
+.hero h2{font-size:clamp(56px,9vw,130px);line-height:.82;margin-bottom:18px}
+.hero p{font-size:clamp(20px,2.4vw,34px);line-height:1.2;max-width:620px;font-style:italic}
+.ctl{position:absolute;right:clamp(12px,2vw,24px);bottom:clamp(30px,8vh,70px);z-index:3;display:flex;gap:18px;align-items:center}
+.ctl button{background:none;border:1px solid #fff;color:#fff;width:44px;height:44px;font-size:20px;cursor:pointer;transition:.2s}.ctl button:hover{background:#fff;color:#000}
+.ctl .dots{display:flex;gap:8px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}.dots i.on{background:#fff}
+/* sec */
+.sh{display:flex;justify-content:space-between;align-items:baseline;padding:clamp(40px,9vh,90px) clamp(12px,2vw,24px) 22px;gap:20px}
+.sh h3{font-size:clamp(44px,7vw,100px);line-height:.8}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 clamp(12px,2vw,24px)}
+.cd .im{aspect-ratio:3/4;overflow:hidden;background:#ddd}
+.cd .im i{display:block;width:100%;height:100%;background-size:cover;background-position:center;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.cd:hover .im i{transform:scale(1.06)}
+.cd h4{font-size:36px;line-height:.9;margin:14px 0 8px}.cd p{font-size:19px;line-height:1.35;color:#222;margin-bottom:12px}
+.hr1{border:0;border-top:1px solid var(--hl);margin:clamp(40px,8vh,80px) 0 0}
+.strip{height:65vh;position:relative;overflow:hidden;margin-top:clamp(40px,8vh,80px)}
+.strip i{position:absolute;inset:-14% 0;background:url(img/display.jpg) center/cover;will-change:transform}
+.strip .q{position:absolute;left:clamp(12px,2vw,24px);bottom:24px;color:#fff;font-size:clamp(34px,5vw,70px);line-height:.85;z-index:2;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:clamp(40px,8vh,80px) clamp(12px,2vw,24px);border-bottom:1px solid var(--hl)}
+.cols>div{border-top:1px solid #000;padding-top:14px}.cols h4{font-size:30px;margin-bottom:10px;line-height:.9}.cols p{font-size:19px}
+.lead{font-size:clamp(28px,4.2vw,56px);line-height:1.12;padding:clamp(40px,10vh,100px) clamp(12px,2vw,24px);max-width:1250px}
+.lead em{opacity:.9}
+.ft{background:#000;color:#fff;padding:clamp(40px,8vh,80px) clamp(12px,2vw,24px) 24px}
+.ft .cl{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:clamp(40px,8vh,90px)}
+.ft .cl a{display:block;margin-bottom:6px;opacity:.85}.ft .cl a:hover{opacity:1}
+.ft .cta{display:block;text-align:center;font-size:clamp(36px,6vw,80px);line-height:1;border-bottom:1px solid #fff;padding-bottom:6px;width:fit-content;margin:0 auto;transition:.25s}.ft .cta:hover{opacity:.6}
+.ft small{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(40px,8vh,90px);color:#aaa;font-size:15px;font-family:Jost}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.g4,.cols{grid-template-columns:1fr 1fr}.nv nav{gap:16px}.nv .tl{display:none}.hero .ctl{display:none}}
+::selection{background:#000;color:#fff}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.tl{transition:opacity .2s ease-out}
+.ctl button{transition:background-color .2s ease-out,color .2s ease-out,transform .15s ease-out}
+.ctl button:active{transform:scale(.94)}
+.ctl button svg{width:20px;height:20px}
+.rv{transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+@media(hover:none){.cd:hover .im i{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}.rv{opacity:1;transform:none}.hero .im,.strip i{transform:none!important}}
+</style></head><body>
+<div class="mast"><h1 class="d" id="mh">Su panadería</h1></div>
+<div class="nv n"><nav><a class="act" href="#">Inicio</a><a href="#pan">Pan</a><a href="#horno">El horno</a><a href="#visita">Visita</a></nav><a class="tl" href="https://wa.me/?text=Hola%2C%20quer%C3%ADa%20hacer%20un%20pedido">Hacer pedido</a></div>
+
+<section class="hero" id="hero">
+ <div class="im on" style="background-image:url(img/basket.jpg)"></div>
+ <div class="im" style="background-image:url(img/shop.jpg)"></div>
+ <div class="im" style="background-image:url(img/flour.jpg)"></div>
+ <div class="c"><h2 class="d" id="hh">Pan de<br>cada mañana</h2><p id="hp">Masa madre, fermentación lenta y horno de piedra, en el barrio.</p></div>
+ <div class="ctl"><button id="pv" aria-label="Anterior"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"/></svg></button><div class="dots"><i class="on"></i><i></i><i></i></div><button id="nx" aria-label="Siguiente"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></button></div>
+</section>
+
+<p class="lead rv">Cada día amasamos de madrugada para que a las siete de la mañana el barrio huela a pan. <em>Sin aditivos, sin prisas, con la corteza que se oye al partir.</em></p>
+
+<div class="sh" id="pan"><h3 class="d rv">Del horno</h3><a class="n tl" href="https://wa.me/?text=Hola%2C%20quer%C3%ADa%20hacer%20un%20pedido">Encargar</a></div>
+<section class="g4">
+ <article class="cd rv"><div class="im"><i style="background-image:url(img/rye.jpg)"></i></div><h4 class="d">Pan de centeno</h4><p>Con semillas y masa madre de 48 horas.</p><span class="n">3,80 €</span></article>
+ <article class="cd rv"><div class="im"><i style="background-image:url(img/croissants.jpg)"></i></div><h4 class="d">Croissant</h4><p>Mantequilla, láminas finas, horneado cada hora.</p><span class="n">1,60 €</span></article>
+ <article class="cd rv"><div class="im"><i style="background-image:url(img/sliced.jpg)"></i></div><h4 class="d">Pan de molde</h4><p>Artesano, rebanado a mano al momento.</p><span class="n">3,20 €</span></article>
+ <article class="cd rv"><div class="im"><i style="background-image:url(img/basket.jpg)"></i></div><h4 class="d">Cesta de la casa</h4><p>Surtido de panes para la semana.</p><span class="n">9,50 €</span></article>
+</section>
+
+<section class="strip"><i id="si"></i><div class="q d">Abierto<br>desde las 7:00</div></section>
+
+<section class="cols" id="horno">
+ <div class="rv"><h4 class="d">Masa madre</h4><p>Cultivo propio, alimentado cada día. Fermenta lento y por eso dura más.</p></div>
+ <div class="rv"><h4 class="d">Horno de piedra</h4><p>Cocción a fuego medio. Corteza crujiente y miga que no se seca.</p></div>
+ <div class="rv"><h4 class="d">Harinas locales</h4><p>Trigo y centeno de molino cercano. Se nota en el sabor.</p></div>
+ <div class="rv" id="visita"><h4 class="d">Horario</h4><p>Lun a sáb 7:00 a 14:00<br>Dom 8:00 a 13:00<br>Su dirección<br>Su teléfono</p></div>
+</section>
+
+<footer class="ft">
+ <div class="cl n"><div><a href="#pan">Pan</a><a href="#horno">El horno</a></div><div><a href="#">Llamar</a><a href="#visita">Cómo llegar</a></div></div>
+ <a class="cta d" href="https://wa.me/?text=Hola%2C%20quer%C3%ADa%20hacer%20un%20pedido">Haz tu pedido</a>
+ <small><span>Sitio de ejemplo (demo). Nombre, dirección, horario y precios son de muestra. Fotos: Unsplash.</span><span>Diseño web por Maxim | Desarrollo web</span></small>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// fit masthead to width
+function fit(){const h=$('#mh');h.style.fontSize='100px';const w=h.getBoundingClientRect().width,t=innerWidth-2*Math.max(12,innerWidth*.02);h.style.fontSize=(100*t/w)+'px'}
+document.fonts.ready.then(fit);fit();addEventListener('resize',fit);
+const ims=$$('.hero .im'),dots=$$('.dots i'),T=[['Pan de<br>cada mañana','Masa madre, fermentación lenta y horno de piedra, en el barrio.'],['Todo<br>recién hecho','Barras, hogazas y bollería en el mostrador desde las 7:00.'],['Mantequilla<br>y paciencia','Croissants de láminas finas, horneados cada hora.']];let cur=0,tm;
+function go(i){cur=(i+3)%3;ims.forEach((e,k)=>e.classList.toggle('on',k===cur));dots.forEach((e,k)=>e.classList.toggle('on',k===cur));$('#hh').innerHTML=T[cur][0];$('#hp').textContent=T[cur][1]}
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function auto(){clearInterval(tm);if(!rm)tm=setInterval(()=>go(cur+1),5000)}auto();
+$('#nx').onclick=()=>{go(cur+1);auto()};$('#pv').onclick=()=>{go(cur-1);auto()};
+function frame(){const vh=innerHeight,sy=scrollY;
+ if(sy<vh*1.2)ims.forEach(e=>e.style.transform=`translateY(${sy*.14}px) scale(${1.02+sy*.0002})`);
+ const s=$('.strip').getBoundingClientRect();$('#si').style.transform=`translateY(${-s.top*.15}px)`;
+ $$('.rv').forEach(x=>{if(x.getBoundingClientRect().top<vh*.9)x.classList.add('in')});
+}
+let tk=0;function tick(){if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;frame()})}}
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);frame();
+</script><style>.demo{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:999;background:#111;color:#fff;font:500 13px/1.3 system-ui,sans-serif;padding:10px 16px;border-radius:99px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px #0006;max-width:92vw}.demo b{background:#ffc000;color:#000;padding:2px 8px;border-radius:99px;font-size:11px;letter-spacing:.06em}.demo button{background:none;border:0;color:#aaa;font-size:16px;cursor:pointer}</style><div class="demo" id="demo"><b>DEMO</b><span>Diseño de ejemplo. Aquí irá el nombre de su negocio.</span><button onclick="this.parentNode.remove()" aria-label="Cerrar">×</button></div></body></html>
